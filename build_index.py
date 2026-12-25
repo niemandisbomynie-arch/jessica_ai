@@ -71,7 +71,7 @@ def main() -> None:
                 continue
 
             cleaned = re.sub(r"\s+", " ", text.lower())
-            norm_key = f"{layer}::{cleaned}"
+            norm_key = f"{rec['video_id']}::{layer}::{cleaned}"
             digest = hashlib.sha1(norm_key.encode("utf-8")).hexdigest()
             if digest in seen_hashes:
                 skipped_dupes += 1
