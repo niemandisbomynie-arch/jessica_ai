@@ -71,7 +71,16 @@ def parse_caption_file(path: Path) -> list[dict]:
         cue_text = html.unescape(TAG_RE.sub("", cue_text))
         cue_text = re.sub(r"\s+", " ", cue_text).strip()
 
-        if cue_text and (not segments or segments[-1]["text"] != cue_text):
+        if cue_text:
+            if segments:
+                prev_text = segments[-1]["text"]
+                if cue_text == prev_text:
+                    continue
+                if cue_text.startswith(prev_text):
+                    trimmed = cue_text[len(prev_text):].strip()
+                    if not trimmed:
+                        continue
+                    cue_text = trimmed
             segments.append(
                 {
                     "start": start_sec,
@@ -132,7 +141,7 @@ def main() -> None:
                 continue
 
             url = (
-                "https://youtube.com" + vid
+                f"https://www.youtube.com/watch?v={vid}"
                 if not vid.startswith("local_")
                 else ""
             )
